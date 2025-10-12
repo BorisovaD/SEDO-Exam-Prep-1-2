@@ -5,8 +5,8 @@ pipeline {
         stage('Checkout') {
             when {
                 anyOf {
-                    branch 'develop'
                     branch 'main'
+                    branch pattern: "feature/.*", comparator: "REGEXP"
                 }
             }
             steps {
@@ -17,8 +17,8 @@ pipeline {
         stage('Restore Dependencies') {
             when {
                 anyOf {
-                    branch 'develop'
                     branch 'main'
+                    branch pattern: "feature/.*", comparator: "REGEXP"
                 }
             }
             steps {
@@ -29,8 +29,8 @@ pipeline {
         stage('Build') {
             when {
                 anyOf {
-                    branch 'develop'
                     branch 'main'
+                    branch pattern: "feature/.*", comparator: "REGEXP"
                 }
             }
             steps {
@@ -41,8 +41,8 @@ pipeline {
         stage('Test') {
             when {
                 anyOf {
-                    branch 'develop'
                     branch 'main'
+                    branch pattern: "feature/.*", comparator: "REGEXP"
                 }
             }
             steps {
